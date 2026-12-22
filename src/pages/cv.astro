@@ -6,52 +6,38 @@ import Base from '../layouts/Base.astro';
 // this page: the print styles at the foot give A4, light, no nav or footer.
 
 const education = [
-  { name: 'King’s College London — MSci (Hons) Pharmacology (integrated master’s, with placement year)', meta: 'Expected 2029', desc: 'London, United Kingdom' },
-  { name: 'Emirates International School – Jumeirah — IB Diploma', meta: '2024', desc: 'Dubai, United Arab Emirates' },
+  { name: 'MSci (Hons) Pharmacology with placement year, King’s College London', meta: 'Expected 2029', desc: 'London, United Kingdom' },
+  { name: 'IB Diploma, Emirates International School, Jumeirah', meta: '2024', desc: 'Dubai, United Arab Emirates' },
 ];
 
 const projects = [
-  { title: 'Causal safety — does an NSAID cause kidney injury?', meta: '2026', stack: 'Python · propensity-score matching · self-controlled case series · bootstrap CI', bullets: [
-    'Simulated a new-user, active-comparator study with a sealed true odds ratio of 2.20: the crude comparison gave 1.19, matching 2.05 and a self-controlled case series 2.14.',
-    'A simulation, so each method could be scored against a known answer.',
-  ] },
-  { title: 'PV Intake Assistant: a pharmacovigilance intake pipeline', meta: '2026', stack: 'Python · scikit-learn · scispaCy · SNOMED CT · pytest · GitHub Actions · Docker', bullets: [
-    'Three-stage pipeline: triage a medical abstract for a possible adverse drug event (F1 0.38 → 0.79), extract the drug and effect, then code the effect to SNOMED CT against a 461,000-term vocabulary.',
-    '68 unit tests, CI on every push, a Dockerfile and a CLI. Chose precision over coverage in coding: a wrong code corrupts a safety signal, a blank one does not.',
-  ] },
-  { title: 'Pharmacovigilance signal detection — FAERS (20M+ FDA reports)', meta: '2026', stack: 'Python · pandas · SQL · openFDA API · PRR / ROR / chi-squared / Evans criteria', bullets: [
-    'Built a disproportionality signal-detection pipeline over 20M+ adverse-event reports, checked on the known warfarin–haemorrhage signal (PRR ≈ 5) and on pairs with no known link.',
-    'Across companion projects (a live dashboard and a SQL reproduction), showed how publicity and sampling shape report counts: lawyers filed 58% of one heartburn drug’s reports in 2021, up from 3% in 2015 to 2018.',
-  ] },
-  { title: 'Clinical NLP & EHR modelling — adverse events, risk and survival', meta: '2026', stack: 'R (survival) · Kaplan–Meier · Cox PH · Python · scikit-learn · PubMedBERT', bullets: [
-    'Benchmarked four models for detecting adverse drug events in free text: the domain-tuned transformer won, a keyword model beat a general-purpose one, and a zero-shot LLM, scored on a smaller sample, came last.',
-    'Modelled time-to-hypertension in 1,100+ synthetic (Synthea) patients: diabetes carried about 2.4 times the hazard of a hypertension diagnosis, and an age effect that looked null turned out to be time-varying.',
-  ] },
-  { title: 'Mission Control — my own operations app', meta: '2026', stack: 'JavaScript · Electron · Node · Markdown · AI agents', bullets: [
-    'A desktop app that runs my projects, study and deadlines from plain-text notes, with an AI assistant whose drafts I approve, and nearly 900 automated tests.',
-    'Notch, a native macOS (SwiftUI) companion app, puts it in the MacBook notch; I use it every day.',
-  ] },
+  { title: 'NICE appraisals, structured', meta: '2026', bullets: ['Every NICE technology appraisal since 2000 as data you can query: 1,531 recommendations from 1,181 appraisals. It reproduces NICE’s published 87% positive rate and shows what that figure leaves out.'] },
+  { title: 'Causal Safety', meta: '2026', bullets: ['Simulated a new-user, active-comparator study with a sealed true odds ratio of 2.20: the crude comparison gave 1.19, matching 2.05 and a self-controlled case series 2.14.'] },
+  { title: 'PV Intake', meta: '2026', bullets: ['Reads a medical abstract, decides if it reports a side effect (F1 0.79), and codes the effect to SNOMED CT. Python, 68 unit tests, CI, Docker.'] },
+  { title: 'FAERS signal detection', meta: '2025', bullets: ['A disproportionality screen over 20M+ FDA adverse-event reports, checked on warfarin and bleeding. Lawyers filed 58% of one heartburn drug’s reports in 2021, up from 3% in 2015 to 2018.'] },
+  { title: 'Clinical text and patient records', meta: '2026', bullets: ['Compared four models for finding side effects in text; the specialist medical model won. In synthetic patients, diabetes carried about 2.4 times the hazard of a hypertension diagnosis.'] },
+  { title: 'Mission Control and Notch', meta: '2026', bullets: ['A desktop app that runs my projects, study and deadlines from my notes, with an assistant whose drafts I approve, and a Mac app that puts it in the notch.'] },
 ];
 
 const experience = [
-  { name: 'King’s Sport, King’s College London — Casual Sports Ground Staff', meta: 'Oct 2026 – Present', desc: 'Front of house at the New Malden ground: opening up, pitch inspections, directing teams, coaches and referees, and the on-site contact with AFC Wimbledon for delays, cancellations and handovers.' },
-  { name: 'Aster Pharmacy — Sales Intern', meta: 'Jul 2024', desc: 'Supported customer service and sales operations in a busy retail pharmacy environment, Dubai.' },
-  { name: 'Modon Designs — Project Coordinator & Business Development Associate', meta: 'Jun 2022 – Apr 2023', desc: 'Coordinated client–team communication and documentation, built digital filing systems, and supported business development and social media.' },
-  { name: 'M2 Supplements — Operations & Marketing Assistant', meta: 'Jan 2022 – Jun 2023', desc: 'Ran order fulfilment, customer communication and social-media campaigns, supporting product launches with the founders.' },
+  { name: 'King’s Sport, King’s College London, Casual Sports Ground Staff', meta: 'Oct 2026 – Present', desc: 'Front of house at the New Malden ground: opening up, pitch inspections, directing teams, coaches and referees, and the on-site contact with AFC Wimbledon for delays, cancellations and handovers.' },
+  { name: 'Aster Pharmacy, Sales Intern', meta: 'Jul 2024', desc: 'Supported customer service and sales operations in a busy retail pharmacy environment, Dubai.' },
+  { name: 'Modon Designs, Project Coordinator & Business Development Associate', meta: 'Jun 2022 – Apr 2023', desc: 'Coordinated client–team communication and documentation, built digital filing systems, and supported business development and social media.' },
+  { name: 'M2 Supplements, Operations & Marketing Assistant', meta: 'Jan 2022 – Jun 2023', desc: 'Ran order fulfilment, customer communication and social-media campaigns, supporting product launches with the founders.' },
 ];
 
 const leadership = [
-  { name: 'Student Representative — Pharmacology, King’s College London', meta: '2025 – Present', desc: 'Rep in Year 1 (BSc) and again in Year 2 (MSci). Represent coursemates on the Staff–Student Liaison Committee; consolidated scattered module feedback into one case that the Head of Common Year 1 escalated.' },
-  { name: 'Subject Ambassador — Pharmacology, King’s College London', meta: 'Oct 2026 – Present', desc: 'Represent Pharmacology to prospective students and families at open days, applicant days, campus tours and school outreach.' },
-  { name: 'King’s100 — Leadership & Employability Programme', meta: 'Oct 2025 – Apr 2026', desc: 'Selected for King’s leadership programme, built around employer challenges.' },
-  { name: 'Toastmasters International — Member & Sergeant at Arms', meta: 'May 2023 – Feb 2024', desc: 'Regular prepared and impromptu speaking; earned “Speech of the Meeting”.' },
-  { name: 'Model United Nations — Delegate', meta: '2023', desc: 'Awarded Delegate of the Conference — research, debate and negotiation.' },
+  { name: 'Student Representative, Pharmacology, King’s College London', meta: '2025 – Present', desc: 'Rep in Year 1 (BSc) and again in Year 2 (MSci). Represent coursemates on the Staff–Student Liaison Committee; consolidated scattered module feedback into one case that the Head of Common Year 1 escalated.' },
+  { name: 'Subject Ambassador, Pharmacology, King’s College London', meta: 'Oct 2026 – Present', desc: 'Represent Pharmacology to prospective students and families at open days, applicant days, campus tours and school outreach.' },
+  { name: 'King’s100, Leadership & Employability Programme', meta: 'Oct 2025 – Apr 2026', desc: 'Selected for King’s leadership programme, built around employer challenges.' },
+  { name: 'Toastmasters International, Member & Sergeant at Arms', meta: 'May 2023 – Feb 2024', desc: 'Regular prepared and impromptu speaking; earned “Speech of the Meeting”.' },
+  { name: 'Model United Nations, Delegate', meta: '2023', desc: 'Awarded Delegate of the Conference — research, debate and negotiation.' },
 ];
 
 const skills = [
   { label: 'Data & technical', value: 'Python (pandas, scikit-learn, matplotlib), R (survival analysis), SQL, machine learning, NLP; Git/GitHub, pytest, GitHub Actions CI, Docker, Astro' },
   { label: 'Methods', value: 'Causal inference (propensity scores, self-controlled case series), survival analysis, disproportionality signal detection, statistical reasoning' },
-  { label: 'Domain', value: 'Pharmacovigilance & drug-safety signal detection, real-world evidence, EHR data, SNOMED CT coding' },
+  { label: 'Domain', value: 'Health technology assessment (NICE), pharmacovigilance & drug-safety signal detection, real-world evidence, EHR data, SNOMED CT coding' },
   { label: 'Certifications', value: 'Introduction to First Aid in Sport and Physical Activity (UK Coaching, 2026)' },
   { label: 'Communication', value: 'Scientific & report writing, data storytelling, public speaking. English (fluent), Arabic (native)' },
 ];
@@ -68,18 +54,17 @@ const entrySections = [
 >
   <main class="sheet">
   <section class="wrap page-head cv-head">
-    <p class="label">curriculum vitae</p>
     <h1 class="page-h1">Belal Zaky</h1>
     <p class="lead page-lead cv-sub">MSci Pharmacology, King’s College London · London | Dubai</p>
     <p class="cv-print-contact">hello@belalzaky.uk · belalzaky.uk · linkedin.com/in/belalzaky · github.com/belalzaky</p>
+    <p class="cv-seek">Looking for a 2027/28 placement in health economics, market access or pharmacovigilance.</p>
     <div class="btn-row cv-actions">
       <a href="/Belal-Zaky-CV.pdf" class="btn btn-primary">Download PDF</a>
-      <a href="mailto:hello@belalzaky.uk" class="btn cv-mail">hello@belalzaky.uk</a>
     </div>
   </section>
 
   <section class="wrap sect cv-sect" aria-labelledby="edu-h">
-    <h2 id="edu-h" class="label">Education</h2>
+    <h2 id="edu-h" class="h2 cvh">Education</h2>
     <div class="rows cv-rows">
       {education.map((e) => (
         <div class="row">
@@ -91,14 +76,13 @@ const entrySections = [
   </section>
 
   <section class="wrap sect cv-sect" aria-labelledby="proj-h">
-    <h2 id="proj-h" class="label">Selected projects</h2>
+    <h2 id="proj-h" class="h2 cvh">Selected projects</h2>
     <div class="rows cv-rows">
       {projects.map((p) => (
         <div class="row">
           <span class="row-key">{p.meta}</span>
           <div>
             <span class="row-title">{p.title}</span>
-            <p class="cv-stack">{p.stack}</p>
             <ul class="cv-bullets">
               {p.bullets.map((b) => <li>{b}</li>)}
             </ul>
@@ -111,7 +95,7 @@ const entrySections = [
 
   {entrySections.map((s, i) => (
     <section class="wrap sect cv-sect" aria-labelledby={`cv-s${i}`}>
-      <h2 id={`cv-s${i}`} class="label">{s.title}</h2>
+      <h2 id={`cv-s${i}`} class="h2 cvh">{s.title}</h2>
       <div class="rows cv-rows">
         {s.items.map((e) => (
           <div class="row">
@@ -124,8 +108,8 @@ const entrySections = [
   ))}
 
   <section class="wrap sect cv-sect" aria-labelledby="skills-h">
-    <h2 id="skills-h" class="label">Skills</h2>
-    <div class="rows cv-rows">
+    <h2 id="skills-h" class="h2 cvh">Skills</h2>
+    <div class="rows cv-rows cv-skills">
       {skills.map((s) => (
         <div class="row">
           <span class="row-key">{s.label}</span>
@@ -134,10 +118,16 @@ const entrySections = [
       ))}
     </div>
   </section>
+  <section class="wrap sect cv-foot"><a href="/Belal-Zaky-CV.pdf" class="btn btn-primary">Download PDF</a></section>
   </main>
 </Base>
 
 <style>
+  .cvh { font-size: 22px; }
+  .cv-foot { display: none; }
+  @media (max-width: 700px) { .cv-foot { display: block; padding-bottom: 40px; } }
+  @media print { .cv-foot { display: none; } }
+  .cv-seek { margin-top: 12px; }
   .cv-actions {
     margin-top: 28px;
   }

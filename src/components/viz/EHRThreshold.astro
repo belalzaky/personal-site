@@ -4,28 +4,27 @@ const POS = preds.filter(d => d.y === 1).length;
 ---
 <div class="mlx js-ehr-threshold" role="group" aria-label="Interactive classification threshold explorer">
   <p class="mlx-sr">Drag the threshold to see how many true hypertension cases the model catches versus how many healthy patients it falsely flags.</p>
-  <div class="mlx-eyebrow">EHR ML · CLASSIFICATION THRESHOLD</div>
   <h3 class="mlx-title">Where do you draw the line?</h3>
   <p class="mlx-sub">The model gives every patient a probability of hypertension, and you choose the cut-off for calling it positive, which is a clinical choice more than a statistical one. Drag it.</p>
 
   <div class="mlx-readout">
     <span>Flag if probability ≥ <b class="mlx-th">0.50</b></span>
-    <span class="mlx-mode">only flagging near-certain cases</span>
+    <span class="mlx-mode">Only flagging near-certain cases</span>
   </div>
 
   <div class="mlx-stats">
-    <div class="mlx-stat"><div class="mlx-k">RECALL</div><div class="mlx-v"><span class="mlx-recall">–</span>%</div><div class="mlx-d">of real cases caught</div></div>
-    <div class="mlx-stat"><div class="mlx-k">PRECISION</div><div class="mlx-v"><span class="mlx-prec">–</span>%</div><div class="mlx-d">of flags are correct</div></div>
-    <div class="mlx-stat"><div class="mlx-k">FALSE ALARMS</div><div class="mlx-v mlx-fp">–</div><div class="mlx-d">healthy, flagged</div></div>
+    <div class="mlx-stat"><div class="mlx-k">Recall</div><div class="mlx-v"><span class="mlx-recall">–</span>%</div><div class="mlx-d">Of real cases caught</div></div>
+    <div class="mlx-stat"><div class="mlx-k">Precision</div><div class="mlx-v"><span class="mlx-prec">–</span>%</div><div class="mlx-d">Of flags are correct</div></div>
+    <div class="mlx-stat"><div class="mlx-k">False alarms</div><div class="mlx-v mlx-fp">–</div><div class="mlx-d">Healthy, flagged</div></div>
   </div>
 
   <div class="mlx-gridcap">Of <b>{POS}</b> patients who truly have hypertension — <span class="mlx-caught">–</span> caught, <span class="mlx-missed">–</span> missed</div>
   <div class="mlx-grid"></div>
 
   <div class="mlx-control">
-    <span class="mlx-cap">screen aggressively</span>
+    <span class="mlx-cap">Screen aggressively</span>
     <input class="mlx-slider" type="range" min="0.1" max="0.9" step="0.01" value="0.5" aria-label="Classification threshold">
-    <span class="mlx-cap">only if certain</span>
+    <span class="mlx-cap">Only if certain</span>
   </div>
 
   <script type="application/json" class="mlx-data" set:html={JSON.stringify(preds)}></script>
@@ -38,16 +37,15 @@ const POS = preds.filter(d => d.y === 1).length;
   
   .mlx *{ box-sizing:border-box; }
   .mlx-sr{ position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0); }
-  .mlx-eyebrow{ font-family:var(--font-mono); font-size:12px; letter-spacing:.14em; color:var(--color-accent); margin-bottom:8px; }
   .mlx-title{ font-size:24px; font-weight:700; letter-spacing:-.02em; margin:0 0 6px; }
   .mlx-sub{ font-size:13.5px; line-height:1.6; color:var(--color-text-muted); margin:0 0 18px; max-width:58ch; }
   .mlx-sub b{ color:var(--color-text); font-weight:600; }
   .mlx-readout{ display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:13px; color:var(--color-text-muted); margin-bottom:16px; flex-wrap:wrap; }
-  .mlx-readout b{ color:var(--color-text); font-family:var(--font-mono); }
-  .mlx-mode{ font-family:var(--font-mono); font-size:12px; color:var(--color-text-subtle); background:var(--color-bg); padding:4px 10px; border-radius:0; transition:all .3s; }
+  .mlx-readout b{ color:var(--color-text); }
+  .mlx-mode{ font-size: 13px; color:var(--color-text-subtle); background:var(--color-bg); padding:4px 10px; border-radius:0; transition:all .3s; }
   .mlx-stats{ display:flex; gap:10px; margin-bottom:20px; }
   .mlx-stat{ flex:1; border:1px solid var(--color-border); border-radius:0; padding:12px 14px; background:var(--color-bg); }
-  .mlx-k{ font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; color:var(--color-text-subtle); }
+  .mlx-stat{ display:flex; flex-direction:column; } .mlx-k{ order:1; font-size:14px; color:var(--color-text); } .mlx-d{ order:2; }
   .mlx-v{ font-size:30px; font-weight:700; letter-spacing:-.02em; margin:2px 0; line-height:1; }
   .mlx-recall{ color:var(--color-accent); }
   .mlx-d{ font-size:12px; color:var(--color-text-muted); }
@@ -57,7 +55,7 @@ const POS = preds.filter(d => d.y === 1).length;
   .mlx-missed{ color:var(--color-text); font-weight:600; }
   .mlx-grid{ display:grid; grid-template-columns:repeat(auto-fill,16px); gap:6px; justify-content:start; margin-bottom:22px; }
   .mlx-control{ display:flex; align-items:center; gap:12px; padding-top:16px; border-top:1px solid var(--color-border); }
-  .mlx-cap{ font-family:var(--font-mono); font-size:12px; color:var(--color-text-muted); white-space:nowrap; }
+  .mlx-cap{ font-size: 13px; color:var(--color-text-muted); white-space:nowrap; }
   @media (max-width:520px){ .mlx-control{ flex-wrap:wrap; } .mlx-slider{ order:-1; flex:1 1 100%; } .mlx-stats{ flex-wrap:wrap; } .mlx-stat{ flex:1 1 40%; min-width:0; } }
   .mlx-slider{ flex:1; -webkit-appearance:none; appearance:none; height:4px; border-radius:0; background:var(--color-border); outline:none; }
   .mlx-slider:focus-visible{ outline:2px solid var(--color-accent); outline-offset:6px; }
@@ -81,7 +79,7 @@ const POS = preds.filter(d => d.y === 1).length;
         d.style.cssText='width:16px;height:16px;border-radius:50%;border:1.5px solid var(--off,#dcdee4);background:var(--color-bg,#fff);transform:scale(0);transition:background-color .25s,border-color .25s,transform .3s;';
         grid.appendChild(d); return d; });
 
-      function mode(t){ return t<=0.25?'screening aggressively':t>=0.5?'only flagging near-certain cases':'balancing catch vs. cost'; }
+      function mode(t){ return t<=0.25?'Screening aggressively':t>=0.5?'Only flagging near-certain cases':'Balancing catch vs. cost'; }
       function apply(t){
         const TP = pos.filter(p=>p>=t).length;
         const FN = POS - TP;

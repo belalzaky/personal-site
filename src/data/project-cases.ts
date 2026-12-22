@@ -17,9 +17,25 @@ export interface ProjectCase {
   stake: string;
   finding: string;
   method: string;
+  /** Shown on the four main projects. */
+  check?: string;
+  limits?: string;
 }
 
 export const projectCases: Record<string, ProjectCase> = {
+  'nice-appraisals': {
+    stake:
+      'NICE says 87% of its recommendations are positive. I rebuilt that figure from its own records, and it depends on what you leave out.',
+    finding:
+      'Count everything and 75.5% of NICE’s 1,531 recommendations are positive. Leave out the 174 that ended without a company submission and it’s 85.2%. Leave out the 30 research-only decisions too and it reaches 87.1%, which matches NICE.',
+    method:
+      'NICE’s published spreadsheet, outcome normalisation, one row per recommendation, reconciliation checks, CI, Docker.',
+    check:
+      'NICE’s own 87% is the test. My table gives 87.11% (1,156 of 1,327), and the build stops if that number moves. Appraisal numbers run from 1 to 1,181 with none missing.',
+    limits:
+      'NICE doesn’t say how it counts, so this is my reading. I counted 16 managed access decisions that its sentence doesn’t name. Read word for word, the figure is 85.9%.',
+  },
+
   'rwe-causal': {
     stake:
       'On simulated data with the answer sealed in advance, anti-inflammatory painkillers looked barely riskier for your kidneys than paracetamol when they were actually twice as risky.',
@@ -27,6 +43,10 @@ export const projectCases: Record<string, ProjectCase> = {
       'In the simulation, the frailest patients were steered away from the drug, which made it look safer than it was. The simple comparison gave an odds ratio of 1.19 against a true 2.20 I had sealed before starting. Matching gave 2.05 and a self-controlled series 2.14, and both intervals contain the true value.',
     method:
       'New-user active-comparator design · propensity-score matching with covariate balance · self-controlled case series as an independent check · bootstrap intervals · negative-control outcome.',
+    check:
+      'I fixed the true answer before the analysis, so each method could be scored against it. I also tested an outcome the drug shouldn’t affect, and it came back at 0.87, where 1 means no effect.',
+    limits:
+      'Every patient is simulated: 21,062 in the study, drawn from 80,000. It tests the methods and says nothing new about real painkillers. The 2.14 is a rate ratio, so it isn’t an exact match for the odds ratios.',
   },
 
   'pv-intake': {
@@ -35,7 +55,11 @@ export const projectCases: Record<string, ProjectCase> = {
     finding:
       'Reading the output showed why: it had coded a skin lesion as “Feeling tense” and a nerve toxicity as “Poisoning”, matching on one incidental shared word. I reverted to 54%. I haven’t measured the accuracy of the remaining codes yet.',
     method:
-      'Three stages — triage (F1 0.79, recall 0.86), drug and effect extraction, then mapping to SNOMED CT across 461,000 terms. 68 unit tests, CI, Docker. Research prototype on public text, not for clinical use.',
+      'Three stages — triage (F1 0.79, recall 0.86), drug and effect extraction, then mapping to SNOMED CT across 461,000 terms. 68 unit tests, CI, Docker.',
+    check:
+      'I scored triage on 5,879 sentences it had never seen. For coding, I read the matches myself, which is how I caught the wrong ones. 68 tests cover the code.',
+    limits:
+      'There’s no answer key for the codes, so I can’t give their accuracy. It names the exact labelled effect only 47% of the time. This is a research prototype on public text, not for clinical use.',
   },
 
   'adr-reader': {
@@ -44,7 +68,11 @@ export const projectCases: Record<string, ProjectCase> = {
     finding:
       'A specialist medical model won (F1 0.83). A plain keyword matcher (0.79) beat a general-purpose AI model (0.73), and a general LLM given no training on the task came last (0.71) and sometimes invented details that were not in the text. The LLM was scored on 150 sentences, so it isn’t a like-for-like race.',
     method:
-      'TF-IDF, MiniLM embeddings, PubMedBERT and a zero-shot LLM (llama3.2) on the ADE Corpus. Research prototype on public text, not for clinical use.',
+      'TF-IDF, MiniLM embeddings, PubMedBERT and a zero-shot LLM on the ADE Corpus.',
+    check:
+      'I used a public labelled set, the ADE Corpus, and scored on F1. Only about 29% of its sentences describe a side effect, so a model that always says no would still look accurate.',
+    limits:
+      'The LLM had no training examples and was scored on 150 sentences, so it isn’t a like-for-like race. Some of the labels are debatable too.',
   },
 
   'faers-explorer': {

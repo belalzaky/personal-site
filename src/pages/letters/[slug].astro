@@ -20,26 +20,20 @@ const { Content } = await entry.render();
 const date = entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const min = minutes(entry.body);
 const tags = entry.data.tags.map((t) => hobbies.find((h) => h.slug === t)!);
-const meta = [
-  { k: 'letter', v: date.toLowerCase() }, { k: 'reading', v: `${min} min` }, { k: 'about', v: tags.map((t) => t.label.toLowerCase()).join(', ') },
-  { k: 'all letters', v: 'letters', href: '/letters' }, { k: 'based', v: 'London | Dubai' }, { k: 'instagram', v: '@belalzakyuk', href: 'https://instagram.com/belalzakyuk' },
-];
 ---
 
-<Base title={`${entry.data.title} · Belal Zaky`} description={entry.data.summary} ogType="article" current="letters" meta={meta}>
+<Base title={`${entry.data.title} · Belal Zaky`} description={entry.data.summary} ogType="article" current="letters">
   <main class="sheet">
     <article class="wrap letter">
       <header class="page-head">
-        <p class="label"><a href="/letters">letters</a> · {date.toLowerCase()} · {min} min</p>
         <h1 class="page-h1">{entry.data.title}</h1>
-        <p class="lead muted">{entry.data.summary}</p>
-        <p class="tags">{tags.map((t) => <a class="go" href={`/letters#${t.slug}`}>{t.label.toLowerCase()}</a>)}</p>
+        <p class="when">{date}, {min} min read</p>
       </header>
       {entry.data.image && <img class="hero" src={entry.data.image} alt="" />}
       <div class="prose body"><Content /></div>
       <nav class="more" aria-label="More letters">
-        {newer ? <a href={newer.href}><span class="lbl">newer</span><span>{newer.title}</span></a> : <span />}
-        {older ? <a href={older.href} class="r"><span class="lbl">older</span><span>{older.title}</span></a> : <a href="/letters" class="r"><span class="lbl">back to</span><span>all letters</span></a>}
+        {newer ? <a href={newer.href}><span>Newer: {newer.title}</span></a> : <span />}
+        {older ? <a href={older.href} class="r"><span>Older: {older.title}</span></a> : <a href="/letters" class="r"><span>All letters</span></a>}
       </nav>
     </article>
   </main>
@@ -49,7 +43,7 @@ const meta = [
   .letter { max-width: 820px; padding-bottom: var(--sect); }
   .letter .page-h1 { max-width: 20ch; }
   .letter .lead { margin-top: 12px; }
-  .label a { text-decoration: underline; text-underline-offset: .2em; }
+  .when { margin-top: 12px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 16px; }
   .hero { width: 100%; max-height: 70vh; object-fit: cover; margin-bottom: 36px; background: var(--photo); }
   .body { font-size: 18px; line-height: 1.7; max-width: 64ch; }

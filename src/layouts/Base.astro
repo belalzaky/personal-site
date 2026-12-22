@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import Nav from '../components/Nav.astro';
 import Meta, { type MetaRow } from '../components/Meta.astro';
-import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   title: string;
@@ -14,25 +14,26 @@ interface Props {
   current?: string;
   /** the info bar along the bottom; false leaves it out (the camera roll) */
   meta?: MetaRow[] | false;
+  /** the bar only makes sense with a mouse; show the contact bar on phones */
+  phoneContact?: boolean;
 }
 
 const DEFAULT_META: MetaRow[] = [
-  { k: 'based', v: 'London | Dubai' },
-  { k: 'studying', v: 'msci pharmacology, king’s' },
-  { k: 'looking for', v: '2027/28 placement, pharma' },
+  { k: 'looking for', v: '2027/28 placement, applying now' },
   { k: 'email', v: 'hello@belalzaky.uk', href: 'mailto:hello@belalzaky.uk' },
+  { k: 'linkedin', v: 'LinkedIn', href: 'https://linkedin.com/in/belalzaky' },
   { k: 'instagram', v: '@belalzakyuk', href: 'https://instagram.com/belalzakyuk' },
-  { k: 'linkedin', v: 'belal zaky', href: 'https://linkedin.com/in/belalzaky' },
 ];
 
 const {
   title,
-  description = 'MSci Pharmacology at King\'s. Drug-safety data, a system I built to run my week, and plenty of lifting, photos and coffee.',
+  description = 'Pharmacology student at King\'s College London. I analyse the evidence behind drug decisions and build my own software. London and Dubai.',
   ogImage = '/og-image-2026-11.png',
   ogType = 'website',
   shape = 'page',
   current,
   meta = DEFAULT_META,
+  phoneContact = false,
 } = Astro.props;
 
 const SITE = Astro.site ?? new URL('https://belalzaky.uk');
@@ -41,7 +42,7 @@ const canonicalURL = new URL(Astro.url.pathname, SITE);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -70,33 +71,22 @@ const canonicalURL = new URL(Astro.url.pathname, SITE);
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=Fragment+Mono&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap" rel="stylesheet" />
 
     <slot name="head" />
 
-    <!-- Mode: the visitor's own choice if they made one, else the device. Set before first
-         paint so nothing flashes; data-theme is also what the interactives read. -->
-    <script is:inline>
-      (function () {
-        var root = document.documentElement, stored = null;
-        root.classList.add('js');
-        try { stored = localStorage.getItem('mode'); } catch (e) {}
-        var mq = window.matchMedia('(prefers-color-scheme: dark)');
-        function apply() { root.setAttribute('data-theme', stored || (mq.matches ? 'dark' : 'light')); }
-        apply();
-        if (mq.addEventListener) mq.addEventListener('change', function () { try { stored = localStorage.getItem('mode'); } catch (e) {} apply(); });
-      })();
-    </script>
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <div class:list={['scr', { 'scr--screen': shape === 'screen' }]}>
       <Nav current={current} />
       <slot />
-      {meta && <Meta rows={meta} />}
+      {meta && <Meta rows={meta} only={phoneContact ? 'desk' : undefined} />}
+      {phoneContact && <Meta rows={DEFAULT_META} only="phone" />}
     </div>
-    <Analytics />
     <script>
       import '../scripts/site';
     </script>
+    <Analytics />
   </body>
 </html>

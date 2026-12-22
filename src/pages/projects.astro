@@ -1,36 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
-import { records } from '../data/records';
 // The work page: the five headline pieces as giant lines. Hovering a line fills the strip;
 // clicking opens the case, or the builds page for the two apps.
-const real = records.filter((r) => r.kind !== 'idea').length;
 const lines = [
-  { no: '08', a: 'causal safety', b: '2026 · causal inference', t: 'Causal Safety · 1.19 vs 2.20', href: '/projects/rwe-causal',
-    meta: [['project', 'causal safety'], ['method', 'propensity scores, sccs'], ['data', 'simulated, true effect sealed'], ['result', 'crude 1.19, true 2.20'], ['year', '2026'], ['link', 'read the case', '/projects/rwe-causal']] },
-  { no: '09', a: 'pv intake assistant', b: '2026 · coding, nlp', t: 'PV Intake · 80% → 54%', href: '/projects/pv-intake',
-    meta: [['project', 'pv intake assistant'], ['method', 'triage, extraction, coding'], ['data', 'free-text reports'], ['result', '80% → 54% coverage'], ['year', '2026'], ['link', 'read the case', '/projects/pv-intake']] },
-  { no: '07', a: 'adr reader', b: '2026 · 4 models', t: 'ADR Reader · 0.71 vs 0.83', href: '/projects/adr-reader',
-    meta: [['project', 'adr reader'], ['method', 'nlp, 4 models'], ['data', 'medical text'], ['result', 'llm 0.71, specialist 0.83'], ['year', '2026'], ['link', 'read the case', '/projects/adr-reader']] },
-  { no: 'b1', a: 'mission control', b: '2026 · build', t: 'Mission Control', href: '/builds#mission-control',
-    meta: [['app', 'mission control'], ['runs on', 'my mac'], ['reads', 'my notes'], ['sends', 'nothing without approval'], ['since', '2026'], ['link', 'how it works', '/builds#mission-control']] },
-  { no: 'b2', a: 'notch', b: '2026 · build', t: 'Notch for macOS', href: '/builds#notch',
-    meta: [['app', 'notch'], ['runs on', 'macos'], ['built in', 'swift'], ['talks to', 'mission control'], ['since', 'oct 2026'], ['link', 'how it works', '/builds#notch']] },
+  { a: 'Health economics', t: 'NICE · 76% or 87%', href: '/projects/nice-appraisals',
+    meta: [['result', '1,531 recommendations'], ['data', 'Every NICE appraisal since 2000'], ['method', 'Checked against NICE’s own 87%'], ['link', 'Read the case', '/projects/nice-appraisals']] },
+  { a: 'Causal inference', t: 'Causal Safety · 1.19 vs 2.20', href: '/projects/rwe-causal',
+    meta: [['result', 'Crude 1.19, true 2.20'], ['data', 'Simulated, true effect sealed'], ['method', 'Propensity scores, SCCS'], ['link', 'Read the case', '/projects/rwe-causal']] },
+  { a: 'NLP, coding', t: 'PV Intake · 80% → 54%', href: '/projects/pv-intake',
+    meta: [['result', 'Threw out wrong codes'], ['data', 'Medical abstracts'], ['method', 'Triage, extraction, SNOMED CT'], ['link', 'Read the case', '/projects/pv-intake']] },
+  { a: '4 models', t: 'ADR Reader · 0.71 vs 0.83', href: '/projects/adr-reader',
+    meta: [['result', 'F1: LLM 0.71, specialist 0.83'], ['data', 'Medical text'], ['method', 'Four models, ADE Corpus'], ['link', 'Read the case', '/projects/adr-reader']] },
 ];
 ---
 
-<Base title="Work · Belal Zaky" description="Drug-safety data projects and two apps I built, with the one number each one turned on." shape="screen" current="work"
+<Base title="Work · Belal Zaky" description="Analyses of drug evidence, each with its main number and how I checked it." shape="screen" current="work" phoneContact
   meta={lines[0].meta.map(([k, v, href]) => ({ k, v, href }))}>
   <main class="main in-anim">
     <h1 class="sr-only">Work</h1>
     <div class="c pad0 lines slide" style="grid-column:1 / 7;grid-row:1 / 4" id="work">
       <span class="bar"></span>
       {lines.map((l) => (
-        <a class="ln" href={l.href} data-meta={JSON.stringify(l.meta)}>
-          <span class="mm"><span class="lbl">{l.no} · {l.a}</span><span class="lbl">{l.b}</span></span>
+        <a class="ln" href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined} data-meta={JSON.stringify(l.meta)}>
           <span class="t">{l.t.split(' · ').map((part, j) => (<>{j > 0 && <span class="sep"> · </span>}<span class="tp">{part}</span></>))}</span>
+          <span class="lbl">{l.a}</span>
         </a>
       ))}
-      <a class="ln foot" href="/projects/all"><span class="lbl">all · {real}</span><span class="t">Everything, as a graph and a table <span class="arr">→</span></span></a>
+      <a class="ln foot" href="/projects/all"><span class="t">Everything, as a graph and a table <span class="arr">→</span></span></a>
     </div>
   </main>
 </Base>

@@ -9,6 +9,7 @@ import SurvivalCurves from '../../components/viz/SurvivalCurves.astro';
 import ADRScoreboard from '../../components/viz/ADRScoreboard.astro';
 import ADRExplorer from '../../components/viz/ADRExplorer.astro';
 import RweScoreboard from '../../components/viz/RweScoreboard.astro';
+import NiceOutcomes from '../../components/viz/NiceOutcomes.astro';
 import PvPipeline from '../../components/viz/PvPipeline.astro';
 import { getCollection } from 'astro:content';
 import { projectCases } from '../../data/project-cases';
@@ -42,6 +43,8 @@ const c = projectCases[entry.slug];
   stats={d?.stats}
   finding={c?.finding}
   method={c?.method}
+  check={c?.check}
+  limits={c?.limits}
   next={next}
 >
   {entry.slug === 'faers-signal' && <SignalThreshold slot="chart" />}
@@ -57,6 +60,7 @@ const c = projectCases[entry.slug];
     </div>
   )}
   {entry.slug === 'rwe-causal' && <RweScoreboard slot="chart" />}
+  {entry.slug === 'nice-appraisals' && <NiceOutcomes slot="chart" />}
   {entry.slug === 'pv-intake' && <PvPipeline slot="chart" />}
   <Content />
 </Case>

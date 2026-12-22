@@ -5,13 +5,13 @@
 interface Props { current?: string }
 const { current } = Astro.props;
 const links = [
-  { key: 'index', href: '/', label: 'belal zaky', cls: 'me' },
-  { key: 'work', href: '/projects', label: 'work' },
-  { key: 'builds', href: '/builds', label: 'builds' },
-  { key: 'about', href: '/about', label: 'about' },
-  { key: 'letters', href: '/letters', label: 'letters' },
-  { key: 'camera-roll', href: '/camera-roll', label: 'camera roll' },
-  { key: 'cv', href: '/cv', label: 'cv' },
+  { key: 'index', href: '/', label: 'Belal Zaky', cls: 'me' },
+  { key: 'work', href: '/projects', label: 'Work' },
+  { key: 'builds', href: '/builds', label: 'Builds' },
+  { key: 'about', href: '/about', label: 'About' },
+  { key: 'letters', href: '/letters', label: 'Letters' },
+  { key: 'camera-roll', href: '/camera-roll', label: 'Camera roll' },
+  { key: 'cv', href: '/cv', label: 'CV' },
 ];
 ---
 
@@ -19,12 +19,11 @@ const links = [
   {links.map((l) => (
     <a href={l.href} class={l.cls} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a>
   ))}
-  <button type="button" class="mode" data-mode aria-label="Switch between light and dark"><span>mode</span><b data-mode-v>(light)</b></button>
-  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">menu</button>
+  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
 </nav>
 <div class="menu" id="menu" hidden>
   {links.slice(1).map((l) => (
-    <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.key === 'cv' ? 'CV' : l.label[0].toUpperCase() + l.label.slice(1)}<span class="lbl">{l.href}</span></a>
+    <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.key === 'cv' ? 'CV' : l.label[0].toUpperCase() + l.label.slice(1)}</a>
   ))}
-  <button type="button" class="mode2" data-mode aria-label="Switch between light and dark"><span>mode</span><b data-mode-v>(light)</b></button>
+  <div class="menu-foot"><a href="mailto:hello@belalzaky.uk">Email</a><a href="https://linkedin.com/in/belalzaky" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://instagram.com/belalzakyuk" target="_blank" rel="noopener noreferrer">Instagram</a></div>
 </div>

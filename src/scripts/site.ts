@@ -6,22 +6,12 @@ export const reduced = RM;
 
 // ---- mode: device setting until the switch picks one; the choice is kept per browser
 const root = document.documentElement;
-function current(): 'light' | 'dark' { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
-function paint() { document.querySelectorAll('[data-mode-v]').forEach((v) => (v.textContent = `(${current()})`)); }
-paint();
-document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => {
-  const next = current() === 'dark' ? 'light' : 'dark';
-  root.setAttribute('data-theme', next);
-  try { localStorage.setItem('mode', next); } catch (_) {}
-  paint();
-  window.dispatchEvent(new CustomEvent('modechange', { detail: next }));
-}));
 
 // ---- phone menu: the links full-screen under the nav row
 const menu = document.getElementById('menu'), menuBtn = document.getElementById('menu-btn');
 const setMenu = (open: boolean) => {
   if (!menu || !menuBtn) return;
-  menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? 'close' : 'menu';
+  menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? 'Close' : 'Menu';
   root.classList.toggle('menu-open', open);
 };
 menuBtn?.addEventListener('click', () => setMenu(menu!.hidden));
@@ -30,7 +20,7 @@ matchMedia('(min-width: 701px)').addEventListener('change', (e) => { if (e.match
 addEventListener('pageshow', () => setMenu(false));
 
 // ---- the strip: values scramble through glyphs, then settle
-const GLY = 'abcdefghijklmnopqrstuvwxyz0123456789/|·';
+const GLY = 'ABCDEFGHJKLMNOPabcdefghijklmnopqrstuvwxyz0123456789/|';
 export function scramble(el: HTMLElement & { _r?: number }, text: string) {
   if (RM || el.textContent === text) { el.textContent = text; return; }
   const t0 = performance.now(), dur = 380;

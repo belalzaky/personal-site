@@ -28,7 +28,15 @@ export interface ProjectDisplay {
 }
 
 export const projectDisplay: Record<string, ProjectDisplay> = {
-  'rwe-causal':     { name: 'Causal safety',          big: '1.19 vs 2.20',          tools: 'Python · Causal inference · SCCS',
+  'nice-appraisals': { name: 'NICE Appraisals', big: '76% or 87%', tools: 'Python · Health economics · Docker',
+    // hta-decision-engine/results/reconciliation.md
+    stats: [
+      { value: '75.5%', label: 'Positive, counting everything' },
+      { value: '85.2%', label: 'Without the 174 with no submission' },
+      { value: '87.1%', label: 'NICE’s way of counting' },
+      { value: '87%', label: 'What NICE publishes' },
+    ] },
+  'rwe-causal':     { name: 'Causal Safety',          big: '1.19 vs 2.20',          tools: 'Python · Causal inference · SCCS',
     // rwe-causal.md result line; labels from the V2-Case board
     stats: [
       { value: '1.19', label: 'Crude odds ratio', wrong: true },

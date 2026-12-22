@@ -15,7 +15,6 @@ const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf(
 >
   <main class="sheet">
   <section class="wrap page-head">
-    <p class="label">writing</p>
     <h1 class="page-h1">Drug-safety evidence, <span class="muted">written for people outside it.</span></h1>
   </section>
 
@@ -63,8 +62,7 @@ const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf(
   }
 
   .post-date {
-    font-family: var(--mono);
-    font-size: 12px;
+    font-size: 13px;
     color: var(--label);
     white-space: nowrap;
   }

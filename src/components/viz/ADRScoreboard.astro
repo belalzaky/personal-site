@@ -10,7 +10,6 @@ const AXIS_MAX = 1;
 
 <figure class="adrsb" data-viz="adr-scoreboard">
   <div class="adrsb-header">
-    <p class="adrsb-eyebrow">ADR READER · LEADERBOARD</p>
     <h2 class="adrsb-title">Four models, side by side.</h2>
     <p class="adrsb-caption">
       {data.meta.scoreboard_metric} — how well each model spots a real adverse drug event
@@ -62,16 +61,6 @@ const AXIS_MAX = 1;
     --bar-off: var(--border2);
   }
 
-  .adrsb-eyebrow {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    color: var(--color-accent);
-    text-transform: uppercase;
-    margin-bottom: var(--space-2);
-    max-width: none;
-  }
 
   .adrsb-title {
     font-size: var(--text-xl);
@@ -151,7 +140,6 @@ const AXIS_MAX = 1;
     left: calc(100% + 7px);
     top: 50%;
     transform: translateY(-50%);
-    font-family: var(--font-mono);
     font-size: 0.69rem;
     font-weight: 600;
     white-space: nowrap;

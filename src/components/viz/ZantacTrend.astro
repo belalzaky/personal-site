@@ -3,7 +3,6 @@ import trend from "../../data/zantac-trend.json";
 ---
 <div class="zx js-zantac-trend" role="group" aria-label="Interactive Zantac reports-per-year timeline">
   <p class="zx-sr">Scrub the timeline of Zantac adverse-event reports per year; the post-2019 spike followed an FDA recall and mass litigation.</p>
-  <div class="zx-eyebrow">FAERS · REPORT TRENDS</div>
   <h3 class="zx-title">A spike isn't always a safety signal.</h3>
   <p class="zx-sub">{trend.label} adverse-event reports per year. Drag along the timeline and watch what happens after 2019.</p>
 
@@ -24,13 +23,12 @@ import trend from "../../data/zantac-trend.json";
   :global([data-theme="dark"]) .zx{ --warn:#dd7a63; }
   .zx *{ box-sizing:border-box; }
   .zx-sr{ position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0); }
-  .zx-eyebrow{ font-family:var(--font-mono); font-size:12px; letter-spacing:.14em; color:var(--color-accent); margin-bottom:8px; }
   .zx-title{ font-size:23px; font-weight:700; letter-spacing:-.02em; margin:0 0 6px; }
   .zx-sub{ font-size:13.5px; line-height:1.6; color:var(--color-text-muted); margin:0 0 16px; max-width:60ch; }
   .zx-readout{ display:flex; align-items:baseline; gap:12px; margin-bottom:8px; }
-  .zx-year{ font-family:var(--font-mono); font-size:26px; font-weight:600; color:var(--color-accent); }
+  .zx-year{ font-size:26px; font-weight:600; color:var(--color-accent); }
   .zx-val{ font-size:15px; color:var(--color-text-muted); }
-  .zx-val b{ font-family:var(--font-mono); font-size:20px; color:var(--color-text); font-weight:700; }
+  .zx-val b{ font-size:20px; color:var(--color-text); font-weight:700; }
   .zx-chartwrap{ width:100%; margin-bottom:10px; }
   .zx-svg{ width:100%; height:auto; display:block; overflow:visible; }
   :global(.zx-grid){ stroke:var(--color-border); stroke-width:1; }
@@ -40,13 +38,13 @@ import trend from "../../data/zantac-trend.json";
   :global(.zx-dotact){ fill:var(--color-accent); }
   :global(.zx-head){ fill:var(--color-bg); stroke:var(--color-accent); stroke-width:2.5; }
   :global(.zx-playline){ stroke:var(--color-accent); stroke-width:1; stroke-dasharray:3 3; }
-  :global(.zx-xlab){ font-family:var(--font-mono); font-size:12px; fill:var(--color-text-subtle); text-anchor:middle; }
-  :global(.zx-ylab){ font-family:var(--font-mono); font-size:12px; fill:var(--color-text-subtle); text-anchor:end; }
+  :global(.zx-xlab){ font-size: 13px; fill:var(--color-text-subtle); text-anchor:middle; }
+  :global(.zx-ylab){ font-size: 13px; fill:var(--color-text-subtle); text-anchor:end; }
   :global(.zx-mkline){ stroke:var(--warn); stroke-width:1.5; stroke-dasharray:4 3; opacity:0; transition:opacity .3s; }
-  :global(.zx-mklab){ font-family:var(--font-mono); font-size:12px; font-weight:600; fill:var(--warn); opacity:0; transition:opacity .3s; }
+  :global(.zx-mklab){ font-size: 13px; font-weight:600; fill:var(--warn); opacity:0; transition:opacity .3s; }
   .zx-slidewrap{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
   @media (max-width:700px){ :global(.zx-xlab), :global(.zx-ylab), :global(.zx-mklab){ font-size:20px; } :global(.zx-mklab){ text-anchor:end; transform:translateX(-12px); } }
-  .zx-cap{ font-family:var(--font-mono); font-size:12px; color:var(--color-text-subtle); }
+  .zx-cap{ font-size: 13px; color:var(--color-text-subtle); }
   .zx-slider{ flex:1; -webkit-appearance:none; appearance:none; height:4px; border-radius:0; background:var(--color-border); outline:none; }
   .zx-slider:focus-visible{ outline:2px solid var(--color-accent); outline-offset:6px; }
   .zx-slider::-webkit-slider-thumb{ -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:var(--color-bg); border:2px solid var(--color-accent); cursor:pointer; }
