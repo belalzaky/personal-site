@@ -12,20 +12,20 @@ const education = [
 
 const projects = [
   { title: 'Causal safety — does an NSAID cause kidney injury?', meta: '2026', stack: 'Python · propensity-score matching · self-controlled case series · bootstrap CI', bullets: [
-    'Emulated a new-user, active-comparator study and validated the estimators against a sealed true effect: the crude comparison understated the harm by 46% (OR 1.19), while matching (2.05) and a self-controlled series (2.14) both recovered the truth (2.20).',
-    'A simulation study by design — the only setting where you can score a causal method against a known answer. Same protocol queued for real clinical data (MIMIC-IV, credentialing in progress).',
+    'Simulated a new-user, active-comparator study with a sealed true odds ratio of 2.20: the crude comparison gave 1.19, matching 2.05 and a self-controlled case series 2.14.',
+    'A simulation, so each method could be scored against a known answer.',
   ] },
   { title: 'PV Intake Assistant: a pharmacovigilance intake pipeline', meta: '2026', stack: 'Python · scikit-learn · scispaCy · SNOMED CT · pytest · GitHub Actions · Docker', bullets: [
     'Three-stage pipeline: triage a medical abstract for a possible adverse drug event (F1 0.38 → 0.79), extract the drug and effect, then code the effect to SNOMED CT against a 461,000-term vocabulary.',
-    'Built as a system, not a notebook — 32 unit tests, CI on every push, a Dockerfile and a CLI. Chose precision over coverage in coding: a wrong code corrupts a safety signal, a blank one does not.',
+    '68 unit tests, CI on every push, a Dockerfile and a CLI. Chose precision over coverage in coding: a wrong code corrupts a safety signal, a blank one does not.',
   ] },
   { title: 'Pharmacovigilance signal detection — FAERS (20M+ FDA reports)', meta: '2026', stack: 'Python · pandas · SQL · openFDA API · PRR / ROR / chi-squared / Evans criteria', bullets: [
-    'Built a disproportionality signal-detection pipeline over 20M+ adverse-event reports, validated on the known warfarin–haemorrhage signal (PRR ≈ 5) and checked against negative controls for false positives.',
-    'Across companion projects (a live dashboard and a SQL reproduction), showed how notoriety and sampling distort conclusions — a heartburn drug’s 2020–21 report spike was litigation, not clinical harm.',
+    'Built a disproportionality signal-detection pipeline over 20M+ adverse-event reports, checked on the known warfarin–haemorrhage signal (PRR ≈ 5) and on pairs with no known link.',
+    'Across companion projects (a live dashboard and a SQL reproduction), showed how publicity and sampling shape report counts: lawyers filed 58% of one heartburn drug’s reports in 2021, up from 3% in 2015 to 2018.',
   ] },
   { title: 'Clinical NLP & EHR modelling — adverse events, risk and survival', meta: '2026', stack: 'R (survival) · Kaplan–Meier · Cox PH · Python · scikit-learn · PubMedBERT', bullets: [
-    'Benchmarked four models for detecting adverse drug events in free text: the domain-tuned transformer won, a keyword model beat a general-purpose one, and a zero-shot LLM came last — domain fit beats model size.',
-    'Modelled time-to-hypertension in 1,100+ synthetic (Synthea) patients: diabetics progressed about 2.4× faster, and an age effect that looked null turned out to be time-varying.',
+    'Benchmarked four models for detecting adverse drug events in free text: the domain-tuned transformer won, a keyword model beat a general-purpose one, and a zero-shot LLM, scored on a smaller sample, came last.',
+    'Modelled time-to-hypertension in 1,100+ synthetic (Synthea) patients: diabetes carried about 2.4 times the hazard of a hypertension diagnosis, and an age effect that looked null turned out to be time-varying.',
   ] },
   { title: 'Mission Control — my own operations app', meta: '2026', stack: 'JavaScript · Electron · Node · Markdown · AI agents', bullets: [
     'A desktop app that runs my projects, study and deadlines from plain-text notes, with an AI assistant whose drafts I approve, and nearly 900 automated tests.',
@@ -41,10 +41,10 @@ const experience = [
 ];
 
 const leadership = [
-  { name: 'Student Representative — Pharmacology, King’s College London', meta: '2025 – Present', desc: 'Rep in Year 1 (BSc) and again in Year 2 (MSci). Represent coursemates on the Staff–Student Liaison Committee; consolidated scattered module feedback into one case that reached the department and changed the module.' },
+  { name: 'Student Representative — Pharmacology, King’s College London', meta: '2025 – Present', desc: 'Rep in Year 1 (BSc) and again in Year 2 (MSci). Represent coursemates on the Staff–Student Liaison Committee; consolidated scattered module feedback into one case that the Head of Common Year 1 escalated.' },
   { name: 'Subject Ambassador — Pharmacology, King’s College London', meta: 'Oct 2026 – Present', desc: 'Represent Pharmacology to prospective students and families at open days, applicant days, campus tours and school outreach.' },
-  { name: 'King’s100 — Leadership & Employability Programme', meta: 'Oct 2025 – Apr 2026', desc: 'Selected for King’s flagship leadership programme — employer-led challenges.' },
-  { name: 'Toastmasters International — Member & Sergeant at Arms', meta: '2023 – Present', desc: 'Regular prepared and impromptu speaking; earned “Speech of the Meeting”.' },
+  { name: 'King’s100 — Leadership & Employability Programme', meta: 'Oct 2025 – Apr 2026', desc: 'Selected for King’s leadership programme, built around employer challenges.' },
+  { name: 'Toastmasters International — Member & Sergeant at Arms', meta: 'May 2023 – Feb 2024', desc: 'Regular prepared and impromptu speaking; earned “Speech of the Meeting”.' },
   { name: 'Model United Nations — Delegate', meta: '2023', desc: 'Awarded Delegate of the Conference — research, debate and negotiation.' },
 ];
 

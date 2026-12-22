@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { now, placementStart } from '../data/now';
+import { now } from '../data/now';
 import { words } from '../data/index-words';
 const first = words[0];
 ---
@@ -13,10 +13,7 @@ const first = words[0];
       {now.map((r) => (
         <div class="c half"><span class="lbl top">now · {r.k}</span><p class="small now-v">{r.v}</p></div>
       ))}
-      <div class="c wide" data-cd={placementStart}>
-        <span class="lbl top">until the placement year starts · sep 2027</span>
-        <div class="cd"><b data-u="d">0</b><span>days</span><b data-u="h">00</b><span>h</span><b data-u="m">00</b><span>m</span></div>
-      </div>
+      <div class="c wide"><span class="lbl top">placement year 2027/28</span><div class="cd"><b>Applying now</b></div></div>
     </div>
     <div class="words in-anim">
       {words.map((w, i) => (
@@ -86,19 +83,6 @@ const first = words[0];
 
 <script>
   import { setMeta, reduced } from '../scripts/site';
-  // countdown, a minute at a time
-  const cd = document.querySelector<HTMLElement>('[data-cd]');
-  if (cd) {
-    const target = new Date(cd.dataset.cd!).getTime();
-    const tick = () => {
-      const ms = Math.max(0, target - Date.now());
-      const set = (u: string, v: string) => { const e = cd.querySelector(`[data-u="${u}"]`); if (e) e.textContent = v; };
-      set('d', String(Math.floor(ms / 864e5)));
-      set('h', String(Math.floor(ms / 36e5) % 24).padStart(2, '0'));
-      set('m', String(Math.floor(ms / 6e4) % 60).padStart(2, '0'));
-    };
-    tick(); setInterval(tick, 20000);
-  }
   // the four words: hover or focus opens a row onto its photos, which fade every 3 s.
   // On a phone the row in the middle of the screen opens as you scroll, and a tap follows the link.
   const rows = [...document.querySelectorAll<HTMLAnchorElement>('.wrow')];

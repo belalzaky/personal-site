@@ -1,7 +1,7 @@
 {
   "meta": {
     "outcome": "30-day acute kidney injury",
-    "comparison": "NSAID vs acetaminophen (new-user, active-comparator)"
+    "comparison": "NSAID vs paracetamol (new-user, active-comparator)"
   },
   "truth": 2.20,
   "axisMax": 2.6,

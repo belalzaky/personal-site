@@ -1,6 +1,6 @@
 ---
 title: "EHR Survival Analysis in R"
-summary: "A time-to-hypertension survival analysis on Synthea EHR data — Kaplan-Meier curves, a Cox proportional-hazards model, and a limitations write-up. Diabetic patients develop hypertension ~2.4× faster; the model's apparently-null age effect turned out to be time-varying."
+summary: "A time-to-hypertension survival analysis on synthetic (Synthea) patient records — Kaplan-Meier curves, a Cox proportional-hazards model, and a limitations write-up. Diabetic patients had about 2.4 times the hazard of a hypertension diagnosis, averaged over follow-up; the model's apparently-null age effect turned out to be time-varying."
 tags: ["R", "survival", "Cox regression", "Synthea"]
 date: 2026-07-06
 featured: true
@@ -13,7 +13,7 @@ My first R project — a four-lap survival analysis on the same Synthea syntheti
 
 ## Key finding
 
-Diabetic patients have roughly **2.4× the hazard** of a hypertension diagnosis at any given moment, even after adjusting for age, sex, and obesity — diabetes isn't just riding along with being older or heavier, it carries its own independent signal (obesity holds up too, at ~1.4×).
+Diabetic patients have roughly **2.4× the hazard** of a hypertension diagnosis, averaged over follow-up and adjusted for age, sex, and obesity (obesity holds up too, at ~1.4×).
 
 The more interesting result was a mistake I almost made: age's adjusted hazard ratio looked completely null (HR 1.00, p = 0.4). Checking the model's proportional-hazards assumption (`cox.zph`) showed why — age's effect on hypertension risk isn't constant over time at all, it drifts across the follow-up period, and averaging a time-varying effect into one static coefficient had quietly washed it out. A flat, non-significant number isn't automatically "no effect."
 

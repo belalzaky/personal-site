@@ -1,6 +1,6 @@
 ---
 title: "Synthea EHR"
-summary: "Used Synthea synthetic patient records (CSV) loaded into SQLite to learn the relational structure of EHR data via JOINs and subquery cohorts — including building a hypertension cohort and examining its medications as a real-world-evidence exercise."
+summary: "Used Synthea synthetic patient records (CSV) loaded into SQLite to learn the relational structure of EHR data via JOINs and subquery cohorts — including building a hypertension cohort and examining its medications as a cohort-query exercise."
 tags: ["Python", "SQL", "SQLite", "Synthea"]
 date: 2025-07-01
 featured: true

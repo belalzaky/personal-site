@@ -9,7 +9,7 @@ github: "https://github.com/belalzaky/adr-reader"
 
 ## What I did
 
-Adverse drug event (ADE) detection in free-text medical notes is a common pharmacovigilance task, so I ran the same test set through four models of increasing sophistication and watched where each one actually broke.
+Adverse drug event (ADE) detection in medical text is a common pharmacovigilance task, so I ran sentences from the public ADE Corpus through four models of increasing sophistication and watched where each one actually broke.
 
 **Lap 1 — keyword matching.** A plain TF-IDF model, just matching vocabulary. No understanding of context, but it's a strong, cheap baseline that a lot of production systems still lean on.
 
@@ -25,4 +25,4 @@ The domain-tuned model won overall, but the ranking beneath that is the interest
 
 ## The zero-shot caveat
 
-The LLM here was given **zero task-specific tuning** — no fine-tuning, no few-shot examples, just a prompt. That's the fairest comparison of "out of the box" capability, but it's also the LLM's worst-case setup: a few-shot or fine-tuned version would likely close some of this gap. What I'd take from it is narrower than "LLMs are bad at this": a zero-shot LLM can't simply replace a model trained on the task, and using one without first checking how it fails is risky when a missed or invented harm has consequences.
+The LLM here was given **zero task-specific tuning** — no fine-tuning, no few-shot examples, just a prompt. It was also scored on a 150-sentence sample, not the full set. That's a comparison of "out of the box" capability, but it's also the LLM's worst-case setup: a few-shot or fine-tuned version would likely close some of this gap. What I'd take from it is narrower than "LLMs are bad at this": a zero-shot LLM can't simply replace a model trained on the task, and using one without first checking how it fails is risky when a missed or invented harm has consequences.

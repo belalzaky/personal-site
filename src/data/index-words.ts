@@ -12,12 +12,12 @@ export interface Word {
 }
 
 export const words: Word[] = [
-  { w: 'Health', sub: 'lifting, pharmacology, liftkcl', href: '/letters#lifting', go: 'letters', photos: ['health-1', 'health-2', 'health-3', 'health-4'],
-    meta: [['word', 'health'], ['training', 'most evenings, lifting'], ['society', 'liftkcl, coming soon'], ['work', 'king’s sport, front of house'], ['degree', 'msci pharmacology, king’s'], ['more', 'about', '/about']] },
+  { w: 'Health', sub: 'lifting, pharmacology', href: '/letters#lifting', go: 'letters', photos: ['health-1', 'health-2', 'health-3', 'health-4'],
+    meta: [['word', 'health'], ['training', 'most evenings, lifting'], ['work', 'king’s sport, front of house'], ['studying', 'endocrinology, lab manuscript'], ['degree', 'msci pharmacology, king’s'], ['more', 'about', '/about']] },
   { w: 'Tech', sub: 'drug-safety data', href: '/projects', go: 'work', photos: ['tech-1', 'tech-2', 'tech-3'],
     meta: [['word', 'tech'], ['field', 'drug-safety data'], ['projects', '9 data projects'], ['featured', 'causal safety, pv intake, adr reader'], ['methods', 'causal inference, nlp, sql'], ['more', 'work', '/projects']] },
   { w: 'Build', sub: 'mission control, notch', href: '/builds', go: 'builds', photos: ['build-1', 'build-2', 'build-3'],
     meta: [['word', 'build'], ['apps', 'mission control, notch'], ['runs on', 'my mac'], ['built in', 'electron, swift'], ['code', 'private'], ['more', 'builds', '/builds']] },
   { w: 'Lifestyle', sub: 'London | Dubai', href: '/letters#hiking', go: 'letters', photos: ['lifestyle-1', 'lifestyle-2', 'lifestyle-3', 'lifestyle-4'],
-    meta: [['word', 'lifestyle'], ['based', 'London | Dubai'], ['shot on', 'iphone 17 pro'], ['instagram', '@belalzakyuk', 'https://instagram.com/belalzakyuk'], ['looking for', '2027/28 placement, pharma'], ['email', 'hello@belalzaky.uk', 'mailto:hello@belalzaky.uk']] },
+    meta: [['word', 'lifestyle'], ['based', 'London | Dubai'], ['society', 'kcldxbsoc, in planning'], ['instagram', '@belalzakyuk', 'https://instagram.com/belalzakyuk'], ['looking for', '2027/28 placement, pharma'], ['email', 'hello@belalzaky.uk', 'mailto:hello@belalzaky.uk']] },
 ];

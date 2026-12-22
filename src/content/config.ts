@@ -28,7 +28,7 @@ const posts = defineCollection({
 });
 
 // Letters: Belal's own words, dictated and written down word for word. A tag outside the
-// nine hobbies fails the build rather than dropping the letter from its tile.
+// eight hobbies fails the build rather than dropping the letter from its tile.
 const letters = defineCollection({
   type: 'content',
   schema: z.object({

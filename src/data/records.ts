@@ -1,5 +1,5 @@
 // Everything on the all-projects page: data projects, apps, roles, Year 2 coursework,
-// the Instagram page, and five ideas that are not built (the hollow dots). Data projects
+// the Instagram page, and four ideas that are not built (the hollow dots). Data projects
 // take their year from their own page. Coursework shows a title and a status only: no marks,
 // dates or names (18 Nov content plan).
 
@@ -19,7 +19,7 @@ export const kinds: [Kind, string][] = [
 
 export const records: Rec[] = [
   { no: '09', name: 'PV Intake Assistant', what: 'triage, extraction, coding', out: 'cli + repo', kind: 'data', slug: 'pv-intake', areas: ['drug-safety data', 'language models'] },
-  { no: '08', name: 'RWE Causal Safety', what: 'propensity scores, sccs', out: 'causal estimate', kind: 'data', slug: 'rwe-causal', areas: ['drug-safety data', 'pharmacology'] },
+  { no: '08', name: 'Causal Safety', what: 'propensity scores, sccs', out: 'causal estimate', kind: 'data', slug: 'rwe-causal', areas: ['drug-safety data', 'pharmacology'] },
   { no: '07', name: 'ADR Reader', what: 'nlp, 4 models', out: 'benchmark', kind: 'data', slug: 'adr-reader', areas: ['drug-safety data', 'language models'] },
   { no: '06', name: 'EHR Survival Analysis', what: 'r, kaplan-meier, cox', out: 'survival curves', kind: 'data', slug: 'ehr-survival-r', areas: ['clinical records'] },
   { no: '05', name: 'EHR Risk Model', what: 'logistic regression, forest', out: 'risk model', kind: 'data', slug: 'ehr-ml', areas: ['clinical records'] },
@@ -33,7 +33,7 @@ export const records: Rec[] = [
   { no: 'r4', name: 'Subject Ambassador', what: 'brand and marketing, faculty subject', out: 'king’s', kind: 'role', year: 2026, href: '/letters#ambassador', areas: ['people'] },
   { no: 'r3', name: 'King’s Sport', what: 'front of house, since 5 oct', out: 'new malden', kind: 'role', year: 2026, href: '/letters#lifting', areas: ['lifting', 'people'] },
   { no: 'r2', name: 'Course rep', what: 'pharmacology, year 2', out: 'king’s', kind: 'role', year: 2026, href: '/letters#course-rep', areas: ['people', 'year 2 coursework'] },
-  { no: 'r1', name: 'LIFTKCL', what: 'founder, beginner-friendly gym society', out: 'coming soon', kind: 'role', year: 2026, href: '/letters#liftkcl', areas: ['lifting', 'people'] },
+  { no: 'r1', name: 'kcldxbsoc', what: 'for people raised in Dubai and the UAE', out: 'in planning', kind: 'role', year: 2026, areas: ['people'] },
   { no: 'c6', name: 'Epidemiology poster', what: 'group poster on a paper', out: 'upcoming', kind: 'coursework', year: 2027, areas: ['year 2 coursework'] },
   { no: 'c5', name: 'Drug CV', what: 'a known drug, from the literature', out: 'upcoming', kind: 'coursework', year: 2027, areas: ['year 2 coursework', 'pharmacology'] },
   { no: 'c4', name: 'Statins debate', what: 'for statins in the over-40s', out: 'in progress', kind: 'coursework', year: 2026, areas: ['year 2 coursework', 'pharmacology'] },
@@ -45,5 +45,4 @@ export const records: Rec[] = [
   { no: 'i2', name: 'Statins, in numbers', what: 'the debate evidence as one page anyone can read', out: 'idea', kind: 'idea', areas: ['pharmacology', 'year 2 coursework'] },
   { no: 'i3', name: 'Training log as charts', what: 'my own lifting data, charted', out: 'idea', kind: 'idea', areas: ['lifting', 'building'] },
   { no: 'i4', name: 'Boxed-warning reader', what: 'drug label warnings in plain English', out: 'idea', kind: 'idea', areas: ['drug-safety data', 'language models'] },
-  { no: 'i5', name: 'LIFTKCL first month', what: 'a four-week plan for new members', out: 'idea', kind: 'idea', areas: ['lifting', 'people'] },
 ];

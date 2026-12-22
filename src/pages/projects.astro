@@ -5,8 +5,8 @@ import { records } from '../data/records';
 // clicking opens the case, or the builds page for the two apps.
 const real = records.filter((r) => r.kind !== 'idea').length;
 const lines = [
-  { no: '08', a: 'rwe causal safety', b: '2026 · causal inference', t: 'Causal Safety · 46% missed', href: '/projects/rwe-causal',
-    meta: [['project', 'rwe causal safety'], ['method', 'propensity scores, sccs'], ['data', 'simulated, true effect sealed'], ['result', 'crude missed 46%'], ['year', '2026'], ['link', 'read the case', '/projects/rwe-causal']] },
+  { no: '08', a: 'causal safety', b: '2026 · causal inference', t: 'Causal Safety · 1.19 vs 2.20', href: '/projects/rwe-causal',
+    meta: [['project', 'causal safety'], ['method', 'propensity scores, sccs'], ['data', 'simulated, true effect sealed'], ['result', 'crude 1.19, true 2.20'], ['year', '2026'], ['link', 'read the case', '/projects/rwe-causal']] },
   { no: '09', a: 'pv intake assistant', b: '2026 · coding, nlp', t: 'PV Intake · 80% → 54%', href: '/projects/pv-intake',
     meta: [['project', 'pv intake assistant'], ['method', 'triage, extraction, coding'], ['data', 'free-text reports'], ['result', '80% → 54% coverage'], ['year', '2026'], ['link', 'read the case', '/projects/pv-intake']] },
   { no: '07', a: 'adr reader', b: '2026 · 4 models', t: 'ADR Reader · 0.71 vs 0.83', href: '/projects/adr-reader',

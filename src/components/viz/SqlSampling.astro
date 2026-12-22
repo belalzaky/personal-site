@@ -54,7 +54,7 @@ import samp from "../../data/faers-sql-samplings.json";
     const texts={
       naive:{up:false,mark:'✗',t:'Almost every report lands in <b>2014</b> — the fetch grabbed one consecutive block from storage (skip=0,100…). A slice, not a sample.'},
       stratified:{up:false,mark:'✗',t:'Capping <b>300 reports per year</b> makes it dead flat — balanced ≠ representative. It hides that real FAERS volume grows over time.'},
-      full:{up:true,mark:'✓',t:'Count every report, no cap: volume <b>roughly doubles across the decade</b> (~0.8M → ~1.5M). The real trend.'}
+      full:{up:true,mark:'✓',t:'Count every report, no cap: volume <b>rises 77% from 2013 to 2023</b> (~0.77M → ~1.37M). The real trend.'}
     };
     function init(root){
       if(root.dataset.init) return; root.dataset.init="1";

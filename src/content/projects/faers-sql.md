@@ -15,7 +15,9 @@ The queries were standard analytical patterns — `GROUP BY`, `WHERE`, `COUNT(DI
 
 ## The important lesson
 
-My first reports-per-year chart was a lie: the naive fetch (skip=0,100…, no filter) pulled one consecutive block from openFDA's storage, so almost every report landed in 2014 — a slice, not a sample. I fixed it by taking 300 reports per year — but that made the trend dead flat, hiding the fact that real FAERS volume roughly doubles across the decade. Only counting every report with no cap shows the true rising trend. How you collect the data decides what you're allowed to conclude from it — the query was never the hard part.
+My first reports-per-year chart was a lie: the naive fetch (skip=0,100…, no filter) pulled one consecutive block from openFDA's storage, so almost every report landed in 2014 — a slice, not a sample. I fixed it by taking 300 reports per year — but that made the trend dead flat, hiding the fact that yearly FAERS reports rose from about 0.77 million in 2013 to 1.37 million in 2023, with a peak of 1.57 million in 2021. Only counting every report with no cap shows the true rising trend. How you collect the data decides what you're allowed to conclude from it — the query was never the hard part.
+
+FAERS holds unverified reports. They don't show that a drug caused an event or how often it happens.
 
 ## Stack
 

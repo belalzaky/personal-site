@@ -14,9 +14,13 @@ You pick a drug and the dashboard returns:
 
 - Its top reported adverse reactions (by report count)
 - Reports filed per year
-- Age and sex breakdown of reporters
+- Age and sex of the patients in the reports
 
 There is also a built-in panel explaining what these numbers measure: FAERS counts are driven by who files reports, so more reports can mean a drug is more widely used, more scrutinised or in the news.
+
+FAERS holds unverified reports. They don't show that a drug caused an event or how often it happens.
+
+The lawyer shares on this page count reports that name ranitidine, by the year the FDA received them (openFDA, checked 22 December 2026).
 
 ## Why I built it
 

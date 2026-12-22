@@ -3,7 +3,7 @@
 // pages sort the collection newest first, the order /projects has always used.
 //
 // Big numbers and their sources (build brief v4):
-//   rwe-causal "46%"           project-cases (finding: "missed 46% of a real harm")
+//   rwe-causal "1.19 vs 2.20"  project-cases (finding: crude estimate against the sealed true effect)
 //   pv-intake "80→54%"         project-cases (stake + finding)
 //   adr-reader "0.83 vs 0.71"  project-cases (finding)
 //   faers-explorer "20M+"      /cv and the old About timeline ("20M+ adverse-event reports")
@@ -28,12 +28,12 @@ export interface ProjectDisplay {
 }
 
 export const projectDisplay: Record<string, ProjectDisplay> = {
-  'rwe-causal':     { name: 'Causal safety',          big: '46%',          tools: 'Python · Causal inference · SCCS',
+  'rwe-causal':     { name: 'Causal safety',          big: '1.19 vs 2.20',          tools: 'Python · Causal inference · SCCS',
     // rwe-causal.md result line; labels from the V2-Case board
     stats: [
       { value: '1.19', label: 'Crude odds ratio', wrong: true },
       { value: '2.05', label: 'Propensity-score matched' },
-      { value: '2.14', label: 'Self-controlled case series' },
+      { value: '2.14', label: 'Self-controlled case series (rate ratio)' },
       { value: '2.20', label: 'True effect, sealed in advance' },
     ] },
   'pv-intake':      { name: 'PV Intake Assistant',    big: '80→54%',       tools: 'Python · NLP · SNOMED CT · Docker',
@@ -45,7 +45,7 @@ export const projectDisplay: Record<string, ProjectDisplay> = {
       { value: '0.86', label: 'Triage recall' },
     ] },
   'adr-reader':     { name: 'ADR Reader',             big: '0.83 vs 0.71', tools: 'Python · NLP · PubMedBERT',
-    // project-cases finding (F1 on one held-out test set)
+    // project-cases finding (F1 on the ADE Corpus; the LLM on a 150-sentence sample)
     stats: [
       { value: '0.83', label: 'Specialist medical model' },
       { value: '0.79', label: 'Plain keyword matcher' },

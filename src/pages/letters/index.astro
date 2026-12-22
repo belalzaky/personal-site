@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { hobbies, minutes } from '../../data/letters';
 // Letters: long pieces in Belal's own words, one idea each, about what he does outside the
-// degree. Nine hobby tiles on top; picking one opens its counts and its letters underneath
+// degree. Eight hobby tiles on top; picking one opens its counts and its letters underneath
 // (his round-2 picks, 24 Nov). The tile is the hash, so /letters#lifting opens on lifting;
 // no hash shows every letter with no tile picked.
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).toLowerCase();
@@ -13,11 +13,11 @@ const letters = (await getCollection('letters'))
 const count = (k: string) => letters.filter((l) => l.tags.includes(k)).length;
 const meta = [
   { k: 'letters', v: String(letters.length) }, { k: 'hobbies', v: String(hobbies.length) }, { k: 'latest', v: letters[0]?.date ?? 'none yet' },
-  { k: 'written', v: 'in my own words' }, { k: 'based', v: 'London | Dubai' }, { k: 'instagram', v: '@belalzakyuk', href: 'https://instagram.com/belalzakyuk' },
+  { k: 'based', v: 'London | Dubai' }, { k: 'email', v: 'hello@belalzaky.uk', href: 'mailto:hello@belalzaky.uk' }, { k: 'instagram', v: '@belalzakyuk', href: 'https://instagram.com/belalzakyuk' },
 ];
 ---
 
-<Base title="Letters · Belal Zaky" description="Letters on hiking, lifting, photos, driving and life at King's, in my own words." current="letters" meta={meta}>
+<Base title="Letters · Belal Zaky" description="Letters on hiking, lifting, photos, driving and life at King's." current="letters" meta={meta}>
   <main class="sheet">
     <section class="lt-head">
       <h1 class="page-h1">Letters</h1>
@@ -58,7 +58,7 @@ const meta = [
   /* full width, edge to edge like the site's other grids (his note, 24 Nov) */
   .lt-head { padding: 40px max(12px, env(safe-area-inset-right, 0px)) 24px max(12px, env(safe-area-inset-left, 0px)); }
   .lt-sect { padding-bottom: var(--sect); }
-  .hobs { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 1px; background: var(--gap); border-block: 1px solid var(--gap); }
+  .hobs { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1px; background: var(--gap); border-block: 1px solid var(--gap); }
   .hob { background: var(--cell); min-width: 0; display: grid; }
   .hob .im { aspect-ratio: 3 / 4; overflow: hidden; background: var(--photo); }
   .hob img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .35s ease, transform .8s var(--out); }

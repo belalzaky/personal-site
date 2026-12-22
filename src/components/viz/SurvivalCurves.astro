@@ -2,7 +2,7 @@
 import km from "../../data/km-curves.json";
 ---
 <div class="sc js-survival-curves" role="group" aria-label="Interactive Kaplan-Meier survival curves">
-  <p class="sc-sr">Toggle to split the survival curve by diabetes status; diabetic patients develop hypertension faster.</p>
+  <p class="sc-sr">Toggle to split the survival curve by diabetes status; synthetic diabetic patients are diagnosed with hypertension earlier.</p>
   <div class="sc-eyebrow">EHR SURVIVAL · KAPLAN–MEIER</div>
   <h3 class="sc-title">How long until hypertension?</h3>
   <p class="sc-sub">The curve is the share of patients still hypertension-free as years pass — it only ever steps down, once per diagnosis. Split it by diabetes.</p>
@@ -92,7 +92,7 @@ import km from "../../data/km-curves.json";
         } else {
           anim(pA,clip(data.nondiabetic),slate);anim(pB,clip(data.diabetic),accent);endLabel(clip(data.nondiabetic),slate);endLabel(clip(data.diabetic),accent);
           legend.innerHTML='<span class="sc-lg"><span class="sc-sw" style="background:'+accent+'"></span>Diabetic</span><span class="sc-lg"><span class="sc-sw" style="background:'+slate+'"></span>Non-diabetic</span>';
-          verdict.innerHTML='<b>Diabetic patients develop hypertension markedly faster</b> — their curve pulls away from the non-diabetic one almost immediately (log-rank '+pTxt+'). The non-diabetic curve stays high and never reaches 50%.';
+          verdict.innerHTML='<b>In this synthetic data, diabetic patients are diagnosed with hypertension earlier</b> — their curve pulls away from the non-diabetic one almost immediately (log-rank '+pTxt+'). The non-diabetic curve stays high and never reaches 50%.';
         }
       }
       root.querySelectorAll('.sc-btn').forEach(b=>b.addEventListener('click',()=>{

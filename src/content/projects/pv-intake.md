@@ -22,8 +22,8 @@ Pharmacovigilance intake means reading the literature, spotting possible drug ha
 
 The coding stage taught the sharpest lesson. A "smarter" fuzzy matcher lifted coverage from 52% to **80%** — and I almost shipped it. Then I read the output: it had coded *"tense bullae"* as **Feeling tense** and *"neurologic toxicity"* as **Poisoning**, matching on a single incidental word.
 
-In drug safety a wrong code is worse than no code — a blank leaves a gap a human catches, but a wrong code plants a false signal that looks exactly like data. So I reverted to a conservative matcher: back to ~54% coverage, but every code left standing is one I'd defend in a review. **Precision over coverage.**
+In drug safety a wrong code is worse than no code — a blank leaves a gap a human catches, but a wrong code plants a false signal that looks exactly like data. So I reverted to a conservative matcher: back to ~54% coverage, and I haven't measured the accuracy of the codes that remain. **Precision over coverage.**
 
 ## Built as a system, not a notebook
 
-Clean package layout, **32 unit tests**, GitHub Actions CI that runs the tests *and* builds the Docker image, a CLI, and a container. The interactive above is the pipeline and its per-stage numbers.
+Clean package layout, **68 unit tests**, GitHub Actions CI that runs the tests *and* builds the Docker image, a CLI, and a container. The interactive above is the pipeline and its per-stage numbers.

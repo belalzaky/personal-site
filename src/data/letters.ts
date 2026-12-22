@@ -7,7 +7,6 @@ export const hobbies = [
   { slug: 'lifting', label: 'Lifting', alt: 'A gym floor at night under strip lights' },
   { slug: 'photography', label: 'Photos', alt: 'A rocky cove in black and white' },
   { slug: 'driving', label: 'Driving', alt: 'A mountain road at night from the driver’s seat' },
-  { slug: 'liftkcl', label: 'LIFTKCL', alt: 'A busy gym floor from above' },
   { slug: 'travel', label: 'Travel', alt: 'The Dubai skyline at night across the water' },
   { slug: 'coffee', label: 'Coffee', alt: 'An iced coffee in hand' },
   { slug: 'ambassador', label: 'Ambassador', alt: 'A King’s College London jacket' },
