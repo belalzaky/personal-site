@@ -129,3 +129,11 @@ footer .m,footer nav{grid-column:1/-1}
    smaller it simply follows the page, or its top could never be reached */
 @media(max-width:760px),(max-height:760px){footer{position:relative}}
 @media(max-width:760px){footer{min-height:0;gap:64px}}
+/* phone: the laptop photo sits behind "Build" and its line; the two apps follow on plain dark */
+@media(max-width:760px){
+.build{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;isolation:isolate}.build .c,.build .bt{display:contents}
+.build .pic{grid-column:1;grid-row:1/3;min-height:138cqw;z-index:0}.build .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#141413 2%,rgba(20,20,19,.62) 34%,rgba(20,20,19,.12) 72%)}
+.build .word{grid-column:1;grid-row:1;align-self:end;margin:0 var(--g);padding-top:72cqw;z-index:1}
+.build .bt>.big{grid-column:1;grid-row:2;position:relative;z-index:1;margin:14px var(--g) 28px!important}
+.build .apps{grid-column:1;grid-row:3;padding:20px var(--g) 56px}
+}
