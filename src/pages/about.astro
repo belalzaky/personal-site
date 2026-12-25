@@ -1,66 +1,23 @@
 ---
-import Base from '../layouts/Base.astro';
-// About: a wall of eight square photos with the About text in three small cells between them.
-// These photos are used nowhere else on the site (Belal's rule, 18 Nov; his picks, 23 Nov).
-const sent = [
-  'I’m in my second year of MSci Pharmacology at King’s, and I split my time between London and Dubai.',
-  'I analyse the evidence drug decisions are made on: NICE appraisals, safety reports and patient data. Outside the degree I build the software I use every day.',
-  'I train most evenings, take photos wherever I am, and I’m helping set up kcldxbsoc, a society at King’s for people raised in Dubai and the UAE.',
-  'I’m looking for a 2027/28 placement in health economics, market access or pharmacovigilance.',
-];
-const alt = {
-  walk: 'Walking into the mountains, seen from behind with a black backpack',
-  night: 'A low-angle selfie at night in a black puffer jacket',
-  coffee: 'Looking down at an iced coffee in my hand, black puffer and jeans',
-  drive: 'Driving through the mountains at night, the dashboard lit',
-  radio: 'A radio and a pack on the bonnet at sunrise',
-  flag: 'The UAE flag on a rocky summit against a blue sky',
-  f150: 'My F-150 parked below the mountains',
-  cove: 'A rocky cove and beach in black and white',
-} as const;
-const P = (k: keyof typeof alt, col: string, row: string, o: number, cls = '') => ({ k, style: `grid-column:${col};grid-row:${row};--o:${o}`, cls });
-const photos = [
-  P('radio', '1 / 3', '1 / 3', 0, 'big'), P('night', '5 / 7', '1 / 3', 2, 'big'),
-  P('walk', '1 / 3', '3', 3, 'wide'), P('cove', '3', '3', 4), P('coffee', '4', '3', 5), P('flag', '5 / 7', '3', 6, 'wide top'),
-];
+import { Image } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import Next from '../components/Next.astro';
+import { roles } from '../data/roles';
+import '../styles/project.css';
+import '../styles/about.css';
+import walk from '../assets/photos/walk.jpg';
+import padel from '../assets/photos/padel.jpg';
+import shard from '../assets/photos/shard.jpg';
+import burj from '../assets/photos/burj.jpg';
 ---
 
-<Base title="About · Belal Zaky" description="Second-year MSci Pharmacology at King's, between London and Dubai. Drug-safety data, tools I build, lifting and photos." shape="screen" current="about" meta={[{ k: 'looking for', v: '2027/28 placement, applying now' }, { k: 'email', v: 'hello@belalzaky.uk', href: 'mailto:hello@belalzaky.uk' }, { k: 'cv', v: 'CV, PDF', href: '/Belal-Zaky-CV.pdf' }, { k: 'writing', v: 'My writing', href: '/writing' }]}>
-  <main class="main wall in-anim" id="wall">
-    <h1 class="sr-only">About me</h1>
-    {photos.map((p) => (
-      <div class:list={['c', 'pad0', 'ph2', p.cls]} style={p.style} data-ph={p.k} tabindex="0">
-        <img src={`/photos/about/${p.k}.jpg`} alt={alt[p.k]} loading="eager" decoding="async" />
-      </div>
-    ))}
-    <div class="c txt" style="grid-column:3 / 5;grid-row:1 / 3;--o:1">{sent.map((t) => <p>{t}</p>)}</div>
-  </main>
-</Base>
-
-<style>
-  .ph2 { background: var(--photo); }
-  .ph2 img { width: 100%; height: 100%; object-fit: cover; transition: opacity .3s ease, transform .8s var(--out); }
-  .ph2 .lbl { position: absolute; left: 8px; bottom: 8px; background: var(--cell); color: var(--ink); padding: 1px 6px; opacity: 0; transition: opacity .2s ease; }
-  .ph2.hot .lbl { opacity: 1; }
-  .ph2.hot img { transform: scale(1.04); }
-  .wall.dim .ph2:not(.hot) img { opacity: .28; }
-  .ph2.top img { object-position: 50% 0; }
-  .txt { justify-content: flex-end; gap: 12px; padding: 16px; }
-  .txt p { font-size: clamp(15px, 1.2vw, 19px); line-height: 1.4; margin: 0; }
-  /* phone: the words first, then the photos two to a row (his picks, 26 Nov) */
-  @media (max-width: 700px) {
-    .wall { grid-auto-rows: auto; }
-    .wall > .c { order: var(--o, 0); }
-    .wall > .txt { order: -1; min-height: 0; padding: 20px 16px 24px; gap: 14px; }
-    .txt p { font-size: 17px; line-height: 1.45; }
-    .wall > .ph2 { grid-column: span 1 !important; aspect-ratio: 1; }
-  }
-</style>
-
-<script>
-  const wall = document.getElementById('wall')!;
-  const ph = [...wall.querySelectorAll<HTMLElement>('.ph2')];
-  const on = (p: HTMLElement) => { wall.classList.add('dim'); ph.forEach((x) => x.classList.toggle('hot', x === p)); };
-  const off = () => { wall.classList.remove('dim'); ph.forEach((x) => x.classList.remove('hot')); };
-  ph.forEach((p) => { p.addEventListener('mouseenter', () => on(p)); p.addEventListener('focus', () => on(p)); p.addEventListener('mouseleave', off); p.addEventListener('blur', off); });
-</script>
+<Site title="About, Belal Zaky" description="Second-year MSci Pharmacology at King’s College London, working towards private-sector healthcare strategy consulting." current="about">
+<main id="page">
+<section class="hero ab" id="top"><Image id="open" src={walk} widths={[640, 1000, 1440, 2000]} sizes="(max-width: 760px) 190vw, 100vw" quality={78} loading="eager" alt="Belal from behind, walking into dry hills with a black backpack" fetchpriority="high" /><div class="t"><h1 class="word">About</h1><p class="mid">Second-year MSci Pharmacology at King’s College London.</p></div></section>
+<section class="say" data-light><h2>Working towards a career in <span style="white-space:nowrap">private-sector</span> healthcare strategy consulting.</h2><div><p>Ten projects so far, on which medicines work, which cause harm and who pays for them. Outside the degree, I build the tools I use to run my week.</p><a class="btn" href="/projects">See the work</a></div></section>
+<section class="kc" data-light><h2 class="big">Outside lectures</h2><div id="roles">{roles.map((r) => <div><h3>{r.t}</h3><span>{r.d}</span><p>{r.p}</p></div>)}</div></section>
+<section class="hl2" id="health"><Image src={padel} widths={[640, 1000, 1440, 2000]} sizes="100vw" quality={78} alt="Belal on a red padel court at night, juggling a ball on his foot" loading="lazy" data-y /><h2 class="word">Health</h2><dl><div><dt>Training</dt><dd>Strength four days a week, with running alongside it.</dd></div><div><dt>Tracking</dt><dd>Sleep and recovery from a Whoop band, read in Mission Control.</dd></div></dl></section>
+<section class="two2"><figure><Image src={shard} widths={[640, 1000, 1440, 2000]} sizes="(max-width: 760px) 100vw, 50vw" quality={78} alt="The Shard at night, its tip lit inside low cloud" loading="lazy" data-y /><figcaption><h2 class="word">London</h2><p>Term time, at King’s.</p></figcaption></figure><figure><Image src={burj} widths={[640, 1000, 1440, 2000]} sizes="(max-width: 760px) 100vw, 50vw" quality={78} alt="The Burj Al Arab in silhouette under a hazy sun" loading="lazy" data-y /><figcaption><h2 class="word">Dubai</h2><p>Born and raised, in English and Arabic.</p></figcaption></figure></section>
+<Next href="/cv" text="Education, projects and experience" word="CV" />
+</main>
+</Site>

@@ -12,6 +12,12 @@
       "permanent": true
     },
     { "source": "/mission-control", "destination": "/builds", "permanent": true },
-    { "source": "/terms", "destination": "/privacy", "permanent": true }
+    { "source": "/terms", "destination": "/privacy", "permanent": true },
+    { "source": "/work", "destination": "/projects", "permanent": false },
+    { "source": "/projects/all", "destination": "/projects", "permanent": false },
+    { "source": "/camera-roll", "destination": "/about", "permanent": false },
+    { "source": "/letters", "destination": "/about", "permanent": false },
+    { "source": "/letters/:slug", "destination": "/about", "permanent": false },
+    { "source": "/writing", "destination": "https://belalzaky.substack.com", "permanent": false }
   ]
 }

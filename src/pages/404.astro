@@ -1,15 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
+import Site from '../layouts/Site.astro';
+import '../styles/project.css';
 ---
 
-<Base title="Page not found · Belal Zaky" description="This page doesn't exist.">
-  <main class="sheet">
-    <section class="wrap page-head" style="padding-bottom:var(--sect)">
-      <h1 class="page-h1">This page doesn’t exist. <span class="muted">The rest of the site does.</span></h1>
-      <div class="btn-row" style="margin-top:28px">
-        <a href="/" class="btn btn-primary">Home</a>
-        <a href="/projects" class="btn">Work</a>
-      </div>
-    </section>
-  </main>
-</Base>
+<Site title="Page not found, Belal Zaky" description="This page doesn’t exist." noindex>
+<main id="page">
+<section class="top" style="min-height:78svh"><div class="tx"><h1>This page doesn’t exist.</h1><p class="mid stk">It may have moved when the site was rebuilt.</p></div><div class="word huge">404</div><div class="mt"><p>belalzaky.uk</p><p></p><p class="lk"><a class="btn inv" href="/">Home</a><a class="btn inv" href="/projects">Work</a></p></div></section>
+</main>
+</Site>

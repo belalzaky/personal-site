@@ -1,55 +1,20 @@
 ---
-import Base from '../layouts/Base.astro';
-// The work page: the five headline pieces as giant lines. Hovering a line fills the strip;
-// clicking opens the case, or the builds page for the two apps.
-const lines = [
-  { a: 'Health economics', t: 'NICE · 76% or 87%', href: '/projects/nice-appraisals',
-    meta: [['result', '1,531 recommendations'], ['data', 'Every NICE appraisal since 2000'], ['method', 'Checked against NICE’s own 87%'], ['link', 'Read the case', '/projects/nice-appraisals']] },
-  { a: 'Causal inference', t: 'Causal Safety · 1.19 vs 2.20', href: '/projects/rwe-causal',
-    meta: [['result', 'Crude 1.19, true 2.20'], ['data', 'Simulated, true effect sealed'], ['method', 'Propensity scores, SCCS'], ['link', 'Read the case', '/projects/rwe-causal']] },
-  { a: 'NLP, coding', t: 'PV Intake · 80% → 54%', href: '/projects/pv-intake',
-    meta: [['result', 'Threw out wrong codes'], ['data', 'Medical abstracts'], ['method', 'Triage, extraction, SNOMED CT'], ['link', 'Read the case', '/projects/pv-intake']] },
-  { a: '4 models', t: 'ADR Reader · 0.71 vs 0.83', href: '/projects/adr-reader',
-    meta: [['result', 'F1: LLM 0.71, specialist 0.83'], ['data', 'Medical text'], ['method', 'Four models, ADE Corpus'], ['link', 'Read the case', '/projects/adr-reader']] },
-];
+import { Image } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import Next from '../components/Next.astro';
+import { work } from '../data/work';
+import charts from '../data/chart-data.json';
+import '../styles/work.css';
+import atrium from '../assets/photos/atrium.jpg';
+const data = JSON.stringify({ p: work, ...charts.work }).replace(/</g, '\\u003c');
 ---
 
-<Base title="Work · Belal Zaky" description="Analyses of drug evidence, each with its main number and how I checked it." shape="screen" current="work" phoneContact
-  meta={lines[0].meta.map(([k, v, href]) => ({ k, v, href }))}>
-  <main class="main in-anim">
-    <h1 class="sr-only">Work</h1>
-    <div class="c pad0 lines slide" style="grid-column:1 / 7;grid-row:1 / 4" id="work">
-      <span class="bar"></span>
-      {lines.map((l) => (
-        <a class="ln" href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined} data-meta={JSON.stringify(l.meta)}>
-          <span class="t">{l.t.split(' · ').map((part, j) => (<>{j > 0 && <span class="sep"> · </span>}<span class="tp">{part}</span></>))}</span>
-          <span class="lbl">{l.a}</span>
-        </a>
-      ))}
-      <a class="ln foot" href="/projects/all"><span class="t">Everything, as a graph and a table <span class="arr">→</span></span></a>
-    </div>
-  </main>
-</Base>
-
-<style>
-  /* phone: the name and its number each take a line, so the number is never cut */
-  @media (max-width: 700px) {
-    .ln .tp { display: block; }
-    .ln .sep { display: none; }
-    .ln .t { line-height: .98; }
-  }
-</style>
-
-<script>
-  import { setMeta, slideTo, settle } from '../scripts/site';
-  const box = document.getElementById('work')!;
-  const lines = [...box.querySelectorAll<HTMLAnchorElement>('.ln')];
-  lines.forEach((l) => {
-    const on = () => { slideTo(box, l); if (l.dataset.meta) setMeta(JSON.parse(l.dataset.meta)); };
-    if (matchMedia('(hover: hover)').matches) l.addEventListener('mouseenter', on);
-    l.addEventListener('focus', on);
-  });
-  setTimeout(() => slideTo(box, lines[0]), settle);
-  document.fonts?.ready.then(() => setTimeout(() => slideTo(box, box.querySelector('.is')), settle));
-  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => slideTo(box, box.querySelector('.is')), 150); });
-</script>
+<Site title="Work, Belal Zaky" description="Ten projects on which medicines work, which cause harm and who pays for them." current="work" keepNav>
+<main id="page">
+<div class="lead" id="lead"><Image src={atrium} widths={[640, 1000, 1440, 2000]} sizes="(max-width: 760px) 190vw, 100vw" quality={78} alt="" /><h1 class="word">Work</h1><p class="mid">Ten projects on which medicines work, which cause harm and who pays for them.</p></div>
+<section class="hintw" data-light><p class="mid hint"><span class="m">Point at a project to preview it. Click to open it.</span><span class="t">Tap a project to preview it.</span></p></section>
+<section data-light class="idx" id="idx"><ol>{work.map((p, i) => <li><a class="it" id={p.slug} data-i={i} href={`/projects/${p.slug}`}><span class="nm">{p.name}</span><span class="su">{p.area}</span></a></li>)}</ol></section>
+<Next href="/builds" text="Mission Control and Notch" word="Builds" />
+</main>
+<script is:inline slot="after" set:html={`window.WORK=${data}`} />
+</Site>

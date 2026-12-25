@@ -1,0 +1,7 @@
+---
+// The grey block at the foot of a page. It follows the menu: Work, Builds, About, CV.
+interface Props { href: string; text: string; word: string; label?: string }
+const { href, text, word, label = 'Next' } = Astro.props;
+---
+
+<a class="nx" href={href} data-light><span class="mid">{label}</span><span class="nxn">{text}</span><span class="word">{word}</span></a>

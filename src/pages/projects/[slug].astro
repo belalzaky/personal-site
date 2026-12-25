@@ -1,66 +1,32 @@
 ---
-import Case from '../../layouts/Case.astro';
-import SignalThreshold from '../../components/viz/SignalThreshold.astro';
-import EHRThreshold from '../../components/viz/EHRThreshold.astro';
-import SqlSampling from '../../components/viz/SqlSampling.astro';
-import SyntheaCohorts from '../../components/viz/SyntheaCohorts.astro';
-import ZantacTrend from '../../components/viz/ZantacTrend.astro';
-import SurvivalCurves from '../../components/viz/SurvivalCurves.astro';
-import ADRScoreboard from '../../components/viz/ADRScoreboard.astro';
-import ADRExplorer from '../../components/viz/ADRExplorer.astro';
-import RweScoreboard from '../../components/viz/RweScoreboard.astro';
-import NiceOutcomes from '../../components/viz/NiceOutcomes.astro';
-import PvPipeline from '../../components/viz/PvPipeline.astro';
-import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import Next from '../../components/Next.astro';
+import { getEntry } from 'astro:content';
+import { work } from '../../data/work';
 import { projectCases } from '../../data/project-cases';
-import { projectDisplay } from '../../data/projects-v2';
+import charts from '../../data/chart-data.json';
+import { sections } from '../../scripts/sections';
+import '../../styles/project.css';
 
-export async function getStaticPaths() {
-  // Newest first, the /projects order; "Next" follows it and the last has none.
-  const projects = (await getCollection('projects')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-  return projects.map((entry, i) => {
-    const n = projects[i + 1];
-    return {
-      params: { slug: entry.slug },
-      props: { entry, next: n ? { name: projectDisplay[n.slug]?.name ?? n.data.title, href: `/projects/${n.slug}` } : undefined },
-    };
-  });
+export function getStaticPaths() {
+  return work.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: work[i + 1] } }));
 }
-
-const { entry, next } = Astro.props;
-const { Content } = await entry.render();
-const d = projectDisplay[entry.slug];
-const c = projectCases[entry.slug];
+const { p, next } = Astro.props;
+const entry = await getEntry('projects', p.slug);
+if (!entry) throw new Error(`No write-up for ${p.slug}`);
+const c = projectCases[p.slug];
+const facts = ([['What I found', c.finding, 'fd'], ['How I checked it', c.check], ['Limits', c.limits], ['Methods', c.method]] as const).filter(([, t]) => t);
+const parts = await sections(entry.body);
+const data = JSON.stringify((charts.projects as Record<string, unknown>)[p.slug] ?? {}).replace(/</g, '\\u003c');
 ---
 
-<Case
-  name={d?.name ?? entry.data.title}
-  stake={c?.stake ?? entry.data.summary}
-  description={entry.data.summary}
-  tools={entry.data.tags.join(' · ')}
-  github={entry.data.github}
-  year={entry.data.date.getFullYear()}
-  stats={d?.stats}
-  finding={c?.finding}
-  method={c?.method}
-  check={c?.check}
-  limits={c?.limits}
-  next={next}
->
-  {entry.slug === 'faers-signal' && <SignalThreshold slot="chart" />}
-  {entry.slug === 'ehr-ml' && <EHRThreshold slot="chart" />}
-  {entry.slug === 'faers-sql' && <SqlSampling slot="chart" />}
-  {entry.slug === 'synthea-ehr' && <SyntheaCohorts slot="chart" />}
-  {entry.slug === 'faers-explorer' && <ZantacTrend slot="chart" />}
-  {entry.slug === 'ehr-survival-r' && <SurvivalCurves slot="chart" />}
-  {entry.slug === 'adr-reader' && (
-    <div slot="chart" style="display:flex;flex-direction:column;gap:var(--space-8)">
-      <ADRScoreboard />
-      <ADRExplorer />
-    </div>
-  )}
-  {entry.slug === 'rwe-causal' && <RweScoreboard slot="chart" />}
-  {entry.slug === 'nice-appraisals' && <NiceOutcomes slot="chart" />}
-  {entry.slug === 'pv-intake' && <PvPipeline slot="chart" />}
-  <Content />
-</Case>
+<Site title={`${p.name}, Belal Zaky`} description={p.text} current="work" ogType="article">
+<main id="page">
+<section class="top" id="lead"><div class="tx"><h1>{p.name}</h1><p class="mid stk">{p.text}</p></div><div class:list={['word huge', { lg: p.num.length > 4 }]} id="huge">{p.num}</div><div class="mt"><p>{p.top}</p><p>{p.tools}, {entry.data.date.getFullYear()}</p><p class="lk"><a class="btn inv" href={`https://github.com/belalzaky/${p.repo}`} target="_blank" rel="noopener">Code on GitHub</a>{entry.data.link && <a class="btn inv" href={entry.data.link} target="_blank" rel="noopener">Open the dashboard</a>}</p></div></section>
+<section class="fig2" id="big" data-slug={p.slug} data-light></section>
+<section class="fnd" data-light>{facts.map(([t, x, k]) => <><h2 class="mid">{t}</h2><p class={k}>{x}</p></>)}</section>
+<section class="wr" data-light><h2 class="mid">The full write-up</h2><div>{parts.map((s, i) => <details open={i === 0}><summary><span class="mid">{s.title}</span></summary><div class="md" set:html={s.html} /></details>)}</div></section>
+{next ? <Next label="Next project" href={`/projects/${next.slug}`} text={next.name} word={next.num} /> : <Next label="Back to" href="/projects" text="All ten projects" word="Work" />}
+</main>
+<script is:inline slot="after" set:html={`window.PROJ=${data}`} />
+</Site>
