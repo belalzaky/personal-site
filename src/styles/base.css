@@ -125,3 +125,7 @@ footer .m,footer nav{grid-column:1/-1}
 }
 @media(max-width:430px){.apps{grid-template-columns:1fr;row-gap:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+/* the page lifts off the footer only where the whole footer fits on the screen; anywhere
+   smaller it simply follows the page, or its top could never be reached */
+@media(max-width:760px),(max-height:760px){footer{position:relative}}
+@media(max-width:760px){footer{min-height:0;gap:64px}}
